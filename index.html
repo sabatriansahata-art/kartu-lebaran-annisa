@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Raya Idul Fitri</title>
+    <!-- Tailwind CSS untuk tata letak responsif dan estetika modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes untuk kaligrafi judul meriah & Plus Jakarta Sans untuk keterbacaan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Font dan Latar Belakang Nuansa Malam Hijau Zamrud & Emas */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #064e3b 0%, #022c22 55%, #01140f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-festive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Kanvas Bintang & Partikel Cahaya Emas di Latar Belakang */
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Animasi Berkelap-kelip untuk Bulan Sabit & Bintang Utama */
+        @keyframes crescentPulse {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 26px rgba(234, 179, 8, 0.65));
+            }
+            50% {
+                transform: scale(1.06) rotate(2deg);
+                filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)) drop-shadow(0 0 42px rgba(250, 204, 21, 0.9));
+            }
+        }
+
+        .crescent-active {
+            animation: crescentPulse 3s infinite ease-in-out;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+
+        .crescent-off {
+            filter: none;
+            opacity: 0.45;
+            transition: all 0.5s ease;
+        }
+
+        /* Animasi Ayunan Lembut untuk Lentera & Ketupat */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+
+        .sway-item {
+            animation: gentleSway 4.5s infinite ease-in-out;
+            transform-origin: top center;
+            transform-box: fill-box;
+        }
+
+        /* Animasi Cahaya Lentera & Bintang Hias */
+        @keyframes twinkleSlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(0.82); }
+        }
+
+        @keyframes twinkleFast {
+            0%, 100% { opacity: 1; transform: scale(1.1); }
+            50% { opacity: 0.15; transform: scale(0.75); }
+        }
+
+        @keyframes partyFlash {
+            0%, 49% { opacity: 1; transform: scale(1.12); }
+            50%, 100% { opacity: 0.12; transform: scale(0.72); }
+        }
+
+        /* Kelas Efek Cahaya (Glow) Berdasarkan Warna Cahaya Lebaran */
+        .glow-gold {
+            fill: #fde047;
+            filter: drop-shadow(0 0 8px #facc15) drop-shadow(0 0 16px #eab308);
+        }
+        .glow-emerald {
+            fill: #34d399;
+            filter: drop-shadow(0 0 8px #34d399) drop-shadow(0 0 16px #059669);
+        }
+        .glow-amber {
+            fill: #fb923c;
+            filter: drop-shadow(0 0 8px #fb923c) drop-shadow(0 0 16px #ea580c);
+        }
+        .glow-pearl {
+            fill: #fef9c3;
+            filter: drop-shadow(0 0 8px #fef08a) drop-shadow(0 0 14px #fde047);
+        }
+
+        /* Status Mati untuk Lampu Lentera & Bintang */
+        .light-off {
+            fill: #334155 !important;
+            filter: none !important;
+            animation: none !important;
+            opacity: 0.5;
+        }
+
+        .festive-light {
+            transform-origin: center;
+            transform-box: fill-box;
+            transition: fill 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Efek Kaca (Glassmorphism) Hijau Zamrud untuk Kartu Ucapan */
+        .glass-card {
+            background: rgba(2, 44, 34, 0.76);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.72);
+        }
+
+        /* Panel Kontrol Bawah Mengambang */
+        .control-dock {
+            background: rgba(2, 44, 34, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.75);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen p-4 sm:p-6 md:p-8 pb-32 sm:pb-28 relative">
+
+    <!-- Latar Belakang Animasi Bintang Kelap-Kelip & Partikel Cahaya Emas -->
+    <canvas id="skyCanvas"></canvas>
+
+    <!-- Kontainer Utama Kartu Ucapan -->
+    <main class="relative z-10 w-full max-w-5xl my-auto glass-card rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+        
+        <!-- Dekorasi Cahaya Sudut -->
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Kolom Kiri: Teks Ucapan Lebaran & Tanda Tangan Pengirim -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-5 sm:space-y-6">
+                
+                <!-- Lencana Idul Fitri -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                    <span>🌙 Taqabbalallahu Minna Wa Minkum</span>
+                </div>
+
+                <!-- Judul Utama (H1) -->
+                <h1 class="font-festive text-5xl sm:text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 leading-tight drop-shadow-sm">
+                    Selamat Hari Raya Idul Fitri
+                </h1>
+
+                <!-- Subjudul (H2) -->
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-emerald-50 leading-snug">
+                    Mohon Maaf Lahir dan Batin
+                </h2>
+
+                <!-- Doa & Harapan (H3) -->
+                <h3 class="text-base sm:text-lg font-normal text-emerald-100/85 leading-relaxed border-l-0 lg:border-l-4 border-amber-400/75 lg:pl-4">
+                    Semoga hari yang fitri ini membawa kedamaian, keberkahan, dan kebahagiaan bagi kita semua.
+                </h3>
+
+                <!-- Tanda Tangan / Nama Pengirim -->
+                <div class="pt-4 sm:pt-6">
+                    <div class="inline-block w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-br from-emerald-950/90 to-teal-950/95 border border-amber-400/35 shadow-lg">
+                        <p class="text-xs uppercase tracking-widest text-amber-300/85 font-semibold mb-1">
+                            Salam Hangat &amp; Maaf Dari,
+                        </p>
+                        <p class="text-xl sm:text-2xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-100">
+                            Annisa Ul Falah
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Indikator Status Lampu Lentera & Bintang -->
+                <p id="statusFeedback" class="text-xs text-emerald-200/70 italic pt-1">
+                    Cahaya lentera &amp; bintang malam takbiran menyala berkelap-kelip lembut.
+                </p>
+            </div>
+
+            <!-- Kolom Kanan: Ilustrasi Masjid, Bulan Sabit, Lentera & Ketupat Hias -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                
+                <!-- Efek Cahaya di Belakang Ilustrasi -->
+                <div id="sceneAmbientGlow" class="absolute w-72 h-72 bg-amber-400/20 rounded-full blur-3xl transition-opacity duration-500"></div>
+
+                <!-- SVG Ilustrasi Idul Fitri -->
+                <div class="w-full max-w-[330px] sm:max-w-[370px] relative z-10">
+                    <svg id="eidSceneSvg" viewBox="0 0 360 440" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Gradasi Emas -->
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef08a" />
+                                <stop offset="50%" stop-color="#facc15" />
+                                <stop offset="100%" stop-color="#b45309" />
+                            </linearGradient>
+                            <!-- Gradasi Kubah Masjid Hijau Zamrud -->
+                            <linearGradient id="domeEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="55%" stop-color="#047857" />
+                                <stop offset="100%" stop-color="#064e3b" />
+                            </linearGradient>
+                            <!-- Gradasi Dinding Masjid -->
+                            <linearGradient id="mosqueWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#065f46" />
+                                <stop offset="100%" stop-color="#022c22" />
+                            </linearGradient>
+                            <!-- Gradasi Ketupat -->
+                            <linearGradient id="ketupatLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a3e635" />
+                                <stop offset="100%" stop-color="#4d7c0f" />
+                            </linearGradient>
+                            <linearGradient id="ketupatDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#34d399" />
+                                <stop offset="100%" stop-color="#065f46" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Lengkungan Bingkai Islami (Arch) Halus -->
+                        <path d="M 30 410 L 30 175 Q 30 35 180 20 Q 330 35 330 175 L 330 410 Z" 
+                              fill="rgba(6, 78, 59, 0.25)" stroke="rgba(250, 204, 21, 0.35)" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                        <!-- Bulan Sabit Emas & Bintang Utama di Langit -->
+                        <g id="crescentGroup" class="crescent-active">
+                            <!-- Bulan Sabit -->
+                            <path d="M 185 42 A 42 42 0 1 0 225 98 A 33 33 0 1 1 185 42 Z" fill="url(#goldGrad)" />
+                            <!-- Bintang di Dekat Bulan Sabit -->
+                            <polygon points="212,56 215,64 224,65 217,70 219,79 212,74 205,79 207,70 200,65 209,64" fill="#fef08a" />
+                        </g>
+
+                        <!-- Lentera Fanoos Kiri (Menggantung) -->
+                        <g class="sway-item" style="animation-delay: 0s;">
+                            <line x1="72" y1="68" x2="72" y2="132" stroke="#facc15" stroke-width="1.5" />
+                            <circle cx="72" cy="134" r="3" fill="none" stroke="#facc15" stroke-width="1.5" />
+                            <!-- Atap Lentera -->
+                            <polygon points="72,137 56,152 88,152" fill="url(#goldGrad)" />
+                            <!-- Badan Lentera -->
+                            <polygon points="58,152 86,152 82,184 62,184" fill="rgba(254, 240, 138, 0.2)" stroke="#facc15" stroke-width="1.8" />
+                            <!-- Inti Cahaya Lentera Kiri (Dikontrol JS) -->
+                            <ellipse cx="72" cy="168" rx="8" ry="12" class="festive-light glow-gold" data-index="0" />
+                            <!-- Alas Lentera -->
+                            <polygon points="60,184 84,184 78,192 66,192" fill="url(#goldGrad)" />
+                        </g>
+
+                        <!-- Lentera Fanoos Kanan (Menggantung) -->
+                        <g class="sway-item" style="animation-delay: 1.2s;">
+                            <line x1="288" y1="68" x2="288" y2="122" stroke="#facc15" stroke-width="1.5" />
+                            <circle cx="288" cy="124" r="3" fill="none" stroke="#facc15" stroke-width="1.5" />
+                            <!-- Atap Lentera -->
+                            <polygon points="288,127 273,141 303,141" fill="url(#goldGrad)" />
+                            <!-- Badan Lentera -->
+                            <polygon points="275,141 301,141 297,171 279,171" fill="rgba(254, 240, 138, 0.2)" stroke="#facc15" stroke-width="1.8" />
+                            <!-- Inti Cahaya Lentera Kanan (Dikontrol JS) -->
+                            <ellipse cx="288" cy="156" rx="7.5" ry="11" class="festive-light glow-amber" data-index="1" />
+                            <!-- Alas Lentera -->
+                            <polygon points="277,171 299,171 293,179 283,179" fill="url(#goldGrad)" />
+                        </g>
+
+                        <!-- Ketupat Hias Kiri Bawah -->
+                        <g class="sway-item" style="animation-delay: 0.6s;">
+                            <line x1="56" y1="195" x2="56" y2="232" stroke="#a3e635" stroke-width="1.5" />
+                            <g transform="translate(56, 252) rotate(45)">
+                                <rect x="-15" y="-15" width="30" height="30" rx="3" fill="url(#ketupatLight)" stroke="#fef08a" stroke-width="1.2" />
+                                <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#064e3b" stroke-width="1.5" />
+                                <line x1="-15" y1="5" x2="15" y2="5" stroke="#064e3b" stroke-width="1.5" />
+                                <line x1="-5" y1="-15" x2="-5" y2="15" stroke="#064e3b" stroke-width="1.5" />
+                                <line x1="5" y1="-15" x2="5" y2="15" stroke="#064e3b" stroke-width="1.5" />
+                            </g>
+                            <!-- Pita Janur Bawah Ketupat Kiri -->
+                            <path d="M 52 273 L 46 290 M 60 273 L 66 290" stroke="#a3e635" stroke-width="2" stroke-linecap="round" />
+                        </g>
+
+                        <!-- Ketupat Hias Kanan Bawah -->
+                        <g class="sway-item" style="animation-delay: 1.8s;">
+                            <line x1="304" y1="185" x2="304" y2="225" stroke="#34d399" stroke-width="1.5" />
+                            <g transform="translate(304, 245) rotate(45)">
+                                <rect x="-15" y="-15" width="30" height="30" rx="3" fill="url(#ketupatDark)" stroke="#facc15" stroke-width="1.2" />
+                                <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#fef08a" stroke-width="1.3" />
+                                <line x1="-15" y1="5" x2="15" y2="5" stroke="#fef08a" stroke-width="1.3" />
+                                <line x1="-5" y1="-15" x2="-5" y2="15" stroke="#fef08a" stroke-width="1.3" />
+                                <line x1="5" y1="-15" x2="5" y2="15" stroke="#fef08a" stroke-width="1.3" />
+                            </g>
+                            <!-- Pita Janur Bawah Ketupat Kanan -->
+                            <path d="M 300 266 L 294 283 M 308 266 L 314 283" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+                        </g>
+
+                        <!-- Siluet & Arsitektur Masjid Bercahaya -->
+                        <g id="mosqueArchitecture">
+                            <!-- Menara Kiri -->
+                            <rect x="78" y="245" width="22" height="165" fill="url(#mosqueWallGrad)" stroke="#facc15" stroke-width="1" />
+                            <path d="M 76 245 Q 89 218 102 245 Z" fill="url(#goldGrad)" />
+                            <line x1="89" y1="210" x2="89" y2="224" stroke="#fef08a" stroke-width="1.5" />
+                            <!-- Balkon Menara Kiri -->
+                            <rect x="74" y="275" width="30" height="5" rx="2" fill="#facc15" />
+
+                            <!-- Menara Kanan -->
+                            <rect x="260" y="245" width="22" height="165" fill="url(#mosqueWallGrad)" stroke="#facc15" stroke-width="1" />
+                            <path d="M 258 245 Q 271 218 284 245 Z" fill="url(#goldGrad)" />
+                            <line x1="271" y1="210" x2="271" y2="224" stroke="#fef08a" stroke-width="1.5" />
+                            <!-- Balkon Menara Kanan -->
+                            <rect x="256" y="275" width="30" height="5" rx="2" fill="#facc15" />
+
+                            <!-- Kubah Samping Kiri & Kanan -->
+                            <path d="M 105 315 Q 128 275 150 315 Z" fill="url(#domeEmeraldGrad)" stroke="#facc15" stroke-width="1.2" />
+                            <path d="M 210 315 Q 232 275 255 315 Z" fill="url(#domeEmeraldGrad)" stroke="#facc15" stroke-width="1.2" />
+
+                            <!-- Kubah Utama Masjid di Tengah -->
+                            <path d="M 132 310 C 132 242, 228 242, 228 310 Z" fill="url(#domeEmeraldGrad)" stroke="#facc15" stroke-width="1.8" />
+                            <!-- Puncak Bulan Sabit Kubah Utama -->
+                            <line x1="180" y1="236" x2="180" y2="256" stroke="#fef08a" stroke-width="2" />
+                            <circle cx="180" cy="233" r="4" fill="#facc15" />
+
+                            <!-- Badan Utama Masjid -->
+                            <rect x="100" y="310" width="160" height="100" rx="4" fill="url(#mosqueWallGrad)" stroke="#facc15" stroke-width="1.5" />
+                            
+                            <!-- Ornamen Lis Emas Atap Masjid -->
+                            <rect x="96" y="306" width="168" height="6" rx="3" fill="url(#goldGrad)" />
+
+                            <!-- Gerbang Utama Masjid Bercahaya -->
+                            <path d="M 162 410 L 162 358 Q 180 336 198 358 L 198 410 Z" fill="#fef08a" opacity="0.9" stroke="#facc15" stroke-width="2" />
+
+                            <!-- Jendela-Jendela Masjid Bercahaya -->
+                            <path d="M 122 390 L 122 362 Q 132 350 142 362 L 142 390 Z" fill="#fde047" opacity="0.85" />
+                            <path d="M 218 390 L 218 362 Q 228 350 238 362 L 238 390 Z" fill="#fde047" opacity="0.85" />
+
+                            <!-- Pelataran Bawah Masjid -->
+                            <rect x="55" y="408" width="250" height="8" rx="4" fill="url(#goldGrad)" />
+                        </g>
+
+                        <!-- Grup Bintang & Titik Cahaya Hias Kelap-Kelip (Diisi secara dinamis melalui JS) -->
+                        <g id="lightsContainer"></g>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Panel Kontrol Interaktif di Bagian Bawah Layar -->
+    <footer class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl">
+        <div class="control-dock rounded-2xl p-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
+            
+            <!-- Tombol Nyalakan / Matikan Lampu Lentera & Bintang -->
+            <button id="togglePowerBtn" onclick="togglePower()" 
+                class="w-full sm:w-auto px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 shadow-md shadow-amber-950/50 active:scale-95 cursor-pointer">
+                <span id="powerIcon">🏮</span>
+                <span id="powerText">Matikan Cahaya</span>
+            </button>
+
+            <!-- Pemilih 4 Pola Animasi Cahaya Kelap-Kelip -->
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
+                <label for="patternSelect" class="text-xs font-medium text-amber-200/95 whitespace-nowrap flex items-center gap-1.5">
+                    <span>✨ Pola Cahaya:</span>
+                </label>
+                <select id="patternSelect" onchange="selectPattern(this.value)"
+                    class="w-full sm:w-48 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-950/95 text-amber-100 border border-amber-400/40 focus:outline-none focus:border-amber-400 cursor-pointer">
+                    <option value="0">Berkelip Lembut</option>
+                    <option value="1">Pesta Meriah</option>
+                    <option value="2">Gelombang Cahaya</option>
+                    <option value="3">Menyala Terang</option>
+                </select>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 1. KONFIGURASI LENTERA, BINTANG HIAS & POLA KELAP-KELIP
+         */
+        const lightsContainer = document.getElementById('lightsContainer');
+        const crescentGroup = document.getElementById('crescentGroup');
+        const sceneAmbientGlow = document.getElementById('sceneAmbientGlow');
+        const togglePowerBtn = document.getElementById('togglePowerBtn');
+        const powerIcon = document.getElementById('powerIcon');
+        const powerText = document.getElementById('powerText');
+        const statusFeedback = document.getElementById('statusFeedback');
+
+        // Koordinat posisi bintang & lampu hias di sekitar masjid dan langit malam
+        const starPositions = [
+            // Bintang di Lengkungan Langit Atas
+            { x: 115, y: 65,  color: 'gold',    size: 5 },
+            { x: 145, y: 45,  color: 'pearl',   size: 4 },
+            { x: 245, y: 52,  color: 'gold',    size: 5.5 },
+            { x: 268, y: 82,  color: 'emerald', size: 4.5 },
+            { x: 95,  y: 102, color: 'amber',   size: 4.5 },
+
+            // Cahaya Bintang di Sekitar Lentera & Ketupat
+            { x: 48,  y: 148, color: 'pearl',   size: 4 },
+            { x: 108, y: 158, color: 'gold',    size: 4.5 },
+            { x: 252, y: 145, color: 'gold',    size: 4.5 },
+            { x: 315, y: 142, color: 'pearl',   size: 4 },
+            { x: 142, y: 185, color: 'emerald', size: 4 },
+            { x: 218, y: 182, color: 'amber',   size: 4 },
+
+            // Lampu Hias pada Kubah & Menara Masjid
+            { x: 89,  y: 205, color: 'gold',    size: 4.5 },
+            { x: 271, y: 205, color: 'gold',    size: 4.5 },
+            { x: 180, y: 226, color: 'pearl',   size: 5.5 },
+            { x: 128, y: 270, color: 'amber',   size: 4 },
+            { x: 232, y: 270, color: 'amber',   size: 4 },
+
+            // Deretan Lampu Hias di Sepanjang Atap Masjid
+            { x: 106, y: 309, color: 'gold',    size: 3.8 },
+            { x: 130, y: 309, color: 'emerald', size: 3.8 },
+            { x: 155, y: 309, color: 'pearl',   size: 3.8 },
+            { x: 180, y: 309, color: 'gold',    size: 4.2 },
+            { x: 205, y: 309, color: 'pearl',   size: 3.8 },
+            { x: 230, y: 309, color: 'emerald', size: 3.8 },
+            { x: 254, y: 309, color: 'gold',    size: 3.8 }
+        ];
+
+        let isLightsOn = true;
+        const patterns = [
+            { id: 'soft', name: 'Berkelip Lembut', desc: 'Cahaya lentera & bintang berkedip pelan dan syahdu.' },
+            { id: 'party', name: 'Pesta Meriah', desc: 'Cahaya malam takbiran berkelap-kelip meriah!' },
+            { id: 'wave', name: 'Gelombang Cahaya', desc: 'Kilau cahaya mengalir bergantian dari langit hingga pelataran masjid.' },
+            { id: 'steady', name: 'Menyala Terang', desc: 'Semua lentera dan bintang menyala terang stabil.' }
+        ];
+        let currentPatternIndex = 0;
+
+        // Membuat bentuk bintang 4 sudut (sparkle) untuk elemen SVG
+        function createSparklePoints(cx, cy, outerR) {
+            const innerR = outerR * 0.35;
+            return `${cx},${cy - outerR} ${cx + innerR},${cy - innerR} ${cx + outerR},${cy} ${cx + innerR},${cy + innerR} ${cx},${cy + outerR} ${cx - innerR},${cy + innerR} ${cx - outerR},${cy} ${cx - innerR},${cy - innerR}`;
+        }
+
+        // Render elemen SVG bintang hias
+        function renderFestiveStars() {
+            lightsContainer.innerHTML = '';
+            starPositions.forEach((pos, idx) => {
+                const star = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+                star.setAttribute('points', createSparklePoints(pos.x, pos.y, pos.size * 1.45));
+                star.setAttribute('data-index', idx + 2); // +2 karena index 0 & 1 adalah inti cahaya lentera
+                star.classList.add('festive-light', `glow-${pos.color}`);
+                lightsContainer.appendChild(star);
+            });
+            applyPattern();
+        }
+
+        // Terapkan pola animasi ke lentera dan semua bintang hias
+        function applyPattern() {
+            const allLights = document.querySelectorAll('.festive-light');
+            const currentPattern = patterns[currentPatternIndex];
+
+            if (!isLightsOn) {
+                allLights.forEach(light => {
+                    light.classList.add('light-off');
+                    light.style.animation = 'none';
+                });
+                crescentGroup.classList.remove('crescent-active');
+                crescentGroup.classList.add('crescent-off');
+                sceneAmbientGlow.style.opacity = '0.1';
+                return;
+            }
+
+            // Nyalakan Bulan Sabit & Cahaya Latar
+            crescentGroup.classList.remove('crescent-off');
+            crescentGroup.classList.add('crescent-active');
+            sceneAmbientGlow.style.opacity = '1';
+
+            allLights.forEach((light, idx) => {
+                light.classList.remove('light-off');
+                
+                if (currentPattern.id === 'soft') {
+                    const duration = 1.7 + (idx % 4) * 0.4;
+                    const delay = (idx % 5) * 0.35;
+                    light.style.animation = `twinkleSlow ${duration}s infinite ease-in-out ${delay}s`;
+                } else if (currentPattern.id === 'party') {
+                    const duration = 0.65 + (idx % 2) * 0.2;
+                    const delay = (idx % 2) * 0.3;
+                    light.style.animation = `partyFlash ${duration}s infinite ${delay}s`;
+                } else if (currentPattern.id === 'wave') {
+                    const delay = idx * 0.08;
+                    light.style.animation = `twinkleFast 1.4s infinite ease-in-out ${delay}s`;
+                } else if (currentPattern.id === 'steady') {
+                    light.style.animation = 'none';
+                    light.style.opacity = '1';
+                    light.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        // Fungsi Tombol Nyala / Mati
+        function togglePower() {
+            isLightsOn = !isLightsOn;
+            if (isLightsOn) {
+                powerIcon.textContent = '🏮';
+                powerText.textContent = 'Matikan Cahaya';
+                togglePowerBtn.classList.remove('from-emerald-500', 'to-teal-600', 'hover:from-emerald-400', 'hover:to-teal-500', 'text-white');
+                togglePowerBtn.classList.add('from-amber-500', 'to-yellow-600', 'hover:from-amber-400', 'hover:to-yellow-500', 'text-slate-950');
+                statusFeedback.textContent = patterns[currentPatternIndex].desc;
+            } else {
+                powerIcon.textContent = '✨';
+                powerText.textContent = 'Nyalakan Cahaya';
+                togglePowerBtn.classList.remove('from-amber-500', 'to-yellow-600', 'hover:from-amber-400', 'hover:to-yellow-500', 'text-slate-950');
+                togglePowerBtn.classList.add('from-emerald-500', 'to-teal-600', 'hover:from-emerald-400', 'hover:to-teal-500', 'text-white');
+                statusFeedback.textContent = 'Cahaya lentera & bintang dimatikan. Klik "Nyalakan Cahaya" untuk menghidupkannya kembali.';
+            }
+            applyPattern();
+        }
+
+        // Fungsi Memilih Pola dari Dropdown Panel Bawah
+        function selectPattern(indexStr) {
+            if (!isLightsOn) {
+                isLightsOn = true;
+                powerIcon.textContent = '🏮';
+                powerText.textContent = 'Matikan Cahaya';
+                togglePowerBtn.classList.remove('from-emerald-500', 'to-teal-600', 'hover:from-emerald-400', 'hover:to-teal-500', 'text-white');
+                togglePowerBtn.classList.add('from-amber-500', 'to-yellow-600', 'hover:from-amber-400', 'hover:to-yellow-500', 'text-slate-950');
+            }
+            currentPatternIndex = parseInt(indexStr, 10);
+            statusFeedback.textContent = patterns[currentPatternIndex].desc;
+            applyPattern();
+        }
+
+        /**
+         * 2. EFEK ANIMASI BINTANG LANGIT MALAM & PARTIKEL CAHAYA EMAS (HTML5 CANVAS)
+         */
+        const canvas = document.getElementById('skyCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let skyParticles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function createSkyParticles() {
+            const count = Math.min(Math.floor(window.innerWidth / 12), 110);
+            skyParticles = [];
+            for (let i = 0; i < count; i++) {
+                const isGoldSpark = i % 3 === 0;
+                skyParticles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.4 + 0.8,
+                    speedY: isGoldSpark ? -(Math.random() * 0.45 + 0.15) : (Math.random() * 0.15 - 0.075),
+                    speedX: Math.random() * 0.3 - 0.15,
+                    baseOpacity: Math.random() * 0.6 + 0.25,
+                    twinkleSpeed: Math.random() * 0.04 + 0.015,
+                    phase: Math.random() * Math.PI * 2,
+                    isGold: isGoldSpark
+                });
+            }
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, width, height);
+            
+            skyParticles.forEach(p => {
+                p.phase += p.twinkleSpeed;
+                const currentOpacity = Math.max(0.1, p.baseOpacity + Math.sin(p.phase) * 0.3);
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.isGold 
+                    ? `rgba(253, 224, 71, ${currentOpacity})` 
+                    : `rgba(236, 253, 245, ${currentOpacity * 0.8})`;
+                ctx.fill();
+
+                // Gerakan partikel cahaya lembut
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.phase * 0.5) * 0.12;
+
+                // Reset posisi jika keluar batas layar
+                if (p.y < -5) {
+                    p.y = height + 5;
+                    p.x = Math.random() * width;
+                } else if (p.y > height + 5) {
+                    p.y = -5;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+            });
+
+            requestAnimationFrame(animateSky);
+        }
+
+        // Inisialisasi saat halaman selesai dimuat
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSkyParticles();
+        });
+
+        window.onload = function() {
+            renderFestiveStars();
+            resizeCanvas();
+            createSkyParticles();
+            animateSky();
+        };
+    </script>
+</body>
+</html>
